@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Viejón Taquería - Expediente de Sabor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-outer: #1a120b;
+      --paper-base: #dfbe8f;
+      --ink-black: #14110f;
+      --stamp-red: #9e1b18;
+      --gold-title: #f5b800;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink-black);
+      display: flex;
+      justify-content: center;
+      padding: 15px 10px;
+      min-height: 100vh;
+    }
+
+    .menu-sheet {
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--paper-base);
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255, 243, 224, 0.35) 0%, rgba(168, 121, 64, 0.45) 85%, rgba(61, 36, 12, 0.85) 100%),
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC44IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI24pIiBvcGFjaXR5PSIwLjA5Ii8+PC9zdmc+");
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 0 40px rgba(58, 33, 10, 0.6);
+      border: 3px solid #3a220d;
+      padding: 22px 24px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ENCABEZADO */
+    .header {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      align-items: start;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stamp-expediente-wrap {
+      transform: rotate(-11deg);
+      margin-top: 8px;
+    }
+
+    .stamp-expediente {
+      border: 3px solid var(--stamp-red);
+      color: var(--stamp-red);
+      padding: 6px 10px;
+      text-align: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      background: rgba(158, 27, 24, 0.04);
+      box-shadow: inset 0 0 0 1px var(--stamp-red);
+    }
+
+    .stamp-expediente span {
+      display: block;
+      font-size: 1.15rem;
+    }
+
+    .stamp-expediente .star-divider {
+      font-size: 0.7rem;
+      margin-top: 4px;
+      border-top: 1px dashed var(--stamp-red);
+      padding-top: 2px;
+    }
+
+    .chef-signature {
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      margin-top: 10px;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .brand-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-viejon {
+      width: 115px;
+      height: auto;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+      margin-bottom: 2px;
+    }
+
+    .brand-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.65rem;
+      font-weight: 700;
+      color: var(--gold-title);
+      letter-spacing: 1.5px;
+      line-height: 0.95;
+      text-shadow: 
+        -1.5px -1.5px 0 #3d2405,  
+         1.5px -1.5px 0 #3d2405,
+        -1.5px  1.5px 0 #3d2405,
+         1.5px  1.5px 0 #3d2405,
+         0px 4px 6px rgba(0,0,0,0.45);
+    }
+
+    .brand-subtitle {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: var(--gold-title);
+      margin-top: 4px;
+      text-shadow: 1px 1px 2px #2b1803;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: rotate(-8deg);
+      margin-top: 4px;
+    }
+
+    .tradicion-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.1;
+      color: var(--ink-black);
+      margin-bottom: 8px;
+    }
+
+    .stamp-circle {
+      width: 82px;
+      height: 82px;
+      border: 2.5px solid var(--stamp-red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--stamp-red);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.15;
+      padding: 6px;
+      box-shadow: inset 0 0 0 2px var(--paper-base), inset 0 0 0 3.5px var(--stamp-red);
+      transform: rotate(12deg);
+    }
+
+    /* BARRAS DE SECCIÓN */
+    .section-banner {
+      background-color: var(--ink-black);
+      color: #ffffff;
+      padding: 6px 14px;
+      margin: 16px -6px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      clip-path: polygon(0% 4%, 2% 0%, 98% 2%, 100% 6%, 99% 95%, 97% 100%, 2% 97%, 0% 92%);
+    }
+
+    .section-banner h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .section-banner .tagline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #f3e5d0;
+    }
+
+    /* CONTENIDO DE SECCIONES */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink-black);
+      line-height: 1.15;
+    }
+
+    .item-desc {
+      font-size: 0.78rem;
+      color: #2c2219;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .item-price {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink-black);
+      white-space: nowrap;
+    }
+
+    .menu-item-dotted {
+      display: flex;
+      align-items: baseline;
+      width: 100%;
+    }
+
+    .menu-item-dotted .item-label {
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .menu-item-dotted .item-label small {
+      font-weight: 500;
+      font-size: 0.78rem;
+    }
+
+    .dots {
+      flex: 1;
+      border-bottom: 1.5px dotted rgba(20, 17, 15, 0.45);
+      margin: 0 6px;
+    }
+
+    .nuevo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .badge-nuevo {
+      background-color: var(--stamp-red);
+      color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 3px 12px;
+      letter-spacing: 1px;
+      transform: rotate(-10deg);
+      clip-path: polygon(4% 0%, 96% 3%, 100% 95%, 0% 100%);
+      box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .stamp-minimo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .stamp-minimo {
+      width: 84px;
+      height: 84px;
+      border: 2.5px solid var(--stamp-red);
+      border-radius: 50%;
+      color: var(--stamp-red);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 0.95;
+      transform: rotate(-12deg);
+      box-shadow: inset 0 0 0 2px var(--paper-base), inset 0 0 0 3.5px var(--stamp-red);
+    }
+
+    /* TARJETAS DE FOTOGRAFÍA */
+    .food-card {
+      position: relative;
+      background: #f5ebd9;
+      padding: 6px;
+      border: 1px solid #9c7b54;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      transform: rotate(1.5deg);
+    }
+
+    .food-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+
+    /* FOOTER REDES Y WHATSAPP */
+    .footer-socials {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1.5px solid rgba(20, 17, 15, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--ink-black);
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .social-link:hover {
+      transform: scale(1.04);
+      color: var(--stamp-red);
+    }
+
+    .social-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 580px) {
+      .menu-sheet {
+        padding: 16px 14px 22px;
+      }
+      .header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 12px;
+      }
+      .stamp-expediente-wrap {
+        max-width: 180px;
+        margin: 0 auto;
+      }
+      .header-right {
+        flex-direction: row;
+        justify-content: center;
+        gap: 14px;
+        transform: none;
+      }
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+      .food-card {
+        max-width: 290px;
+        margin: 6px auto 0;
+      }
+      .footer-socials {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="menu-sheet">
+    
+    <!-- ENCABEZADO -->
+    <header class="header">
+      <div class="stamp-expediente-wrap">
+        <div class="stamp-expediente">
+          <span>EXPEDIENTE</span>
+          <span>DE SABOR</span>
+          <div class="star-divider">★</div>
+        </div>
+        <p class="chef-signature">Cocina 100% Mexicana<br>By Chef Urias</p>
+      </div>
+
+      <div class="brand-center">
+        <img class="logo-viejon" alt="Logo El Viejón" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTUwIj48Zz48cGF0aCBkPSJNNDUgNTdjMC0yNSAxNS00MiAzNS00MnMzNSAxNyAzNSA0MnoiIGZpbGw9IiNmNWI4MDAiIHN0cm9rZT0iIzE0MTExMCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTY1IDE2YzUtMyAyNS0zIDMwIDBsLTMgMzZoLTI0eiIgZmlsbD0iI2U1YTUwMCIgc3Ryb2tlPSIjMTQxMTBjIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNDAgNTNjMjItMTAgNTgtMTAgODAgMHYxMGMtMjItMTAtNTgtMTAtODAgMHoiIGZpbGw9IiNmNWI4MDAiIHN0cm9rZT0iIzE0MTExMCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTTQyIDY2YzIyLTkgNTQtOSA3NiAwIDQgMTIgMyAyNi0yIDM1LTMtNy0xMS0xMS0yMC0xMS0xMCAwLTE2IDUtMTYgNSAwIDAtNi01LTE2LTUtOSAwLTE3IDQtMjAgMTEtNS05LTYtMjMtMi0zNXoiIGZpbGw9IiMxNDExMTAiLz48cGF0aCBkPSJNNjMgMTExYzUtOCAxNS04IDE3LTIgMi02IDEyLTYgMTcgMi01IDQtMTIgMy0xNy0xLTUgNC0xMiA1LTE3IDF6IiBmaWxsPSIjMTQxMTEwIi8+PC9nPjwvc3ZnPg==">
+        <h1 class="brand-title">EL VIEJON</h1>
+        <div class="brand-subtitle">TAQUERIA</div>
+      </div>
+
+      <div class="header-right">
+        <div class="tradicion-text">
+          TACOS<br>ANTOJITOS<br>TRADICIÓN<br>100% MEXICANA
+        </div>
+        <div class="stamp-circle">
+          AUTORIZADO<br>POR<br>EL VIEJÓN
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 1: DECOMISO DE TACOS (img/tacos.jpg) -->
+    <section>
+      <div class="section-banner">
+        <h2>DECOMISO DE TACOS</h2>
+        <span class="tagline">TACOS EN SU PUNTO • SABOR SIN COMPROMISO</span>
+      </div>
+
+      <div class="section-grid">
+        <div class="menu-list">
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-title">El Pibil del Viejón</div>
+              <div class="item-desc">Cochinita pibil Yucateca</div>
+            </div>
+            <div class="item-price">$5.99</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-title">El Macizo del Viejón</div>
+              <div class="item-desc">Carnitas de cerdo 100% Michoacanas</div>
+            </div>
+            <div class="item-price">$5.99</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-title">El Trompo del Viejón</div>
+              <div class="item-desc">Carne al pastor con Piña y cilantro</div>
+            </div>
+            <div class="item-price">$6.25</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-title">El Comandante del Viejón</div>
+              <div class="item-desc">Barbacoa de res tierna deshebrada</div>
+            </div>
+            <div class="item-price">$5.99</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-title">La Lengua Armada</div>
+              <div class="item-desc">Lengua de res cocinada a fuego lento</div>
+            </div>
+            <div class="item-price">$7.25</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="nuevo-row">
+              <span class="badge-nuevo">NUEVO</span>
+              <div class="item-info">
+                <div class="item-title">Tacos de Cueritos</div>
+                <div class="item-desc">Orden de "tacos"</div>
+              </div>
+            </div>
+            <div class="item-price">$7.25</div>
+          </div>
+        </div>
+
+        <!-- 1. img/tacos.jpg -->
+        <div class="food-card">
+          <img src="img/tacos.jpg" alt="Tacos Bien Servidos Siempre - El Viejón">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: TACOS AL GUSTO -->
+    <section>
+      <div class="section-banner">
+        <h2>TACOS AL GUSTO</h2>
+        <span class="tagline">ARMA TU EXPEDIENTE • TÚ ELIGES CANTIDAD Y SABOR</span>
+      </div>
+
+      <div class="section-grid">
+        <div class="menu-list" style="gap: 6px;">
+          <div class="menu-item-dotted">
+            <span class="item-label">El Pibil del Viejón</span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.92rem;">$2.00</span>
+          </div>
+          <div class="menu-item-dotted">
+            <span class="item-label">El Macizo del Viejón</span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.92rem;">$2.00</span>
+          </div>
+          <div class="menu-item-dotted">
+            <span class="item-label">El Trompo del Viejón</span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.92rem;">$2.00</span>
+          </div>
+          <div class="menu-item-dotted">
+            <span class="item-label">El Comandante del Viejón</span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.92rem;">$2.20</span>
+          </div>
+          <div class="menu-item-dotted">
+            <span class="item-label">La Lengua Armada</span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.92rem;">$2.25</span>
+          </div>
+          <div class="menu-item-dotted">
+            <span class="item-label">Tacos de Cueritos</span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.92rem;">$2.25</span>
+          </div>
+        </div>
+
+        <div class="stamp-minimo-wrap">
+          <div class="stamp-minimo">
+            <span>Mínimo</span>
+            <span>2 tacos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: TORTAS, GRINGAS Y BURRITOS (img/burritos.jpg) -->
+    <section>
+      <div class="section-banner">
+        <h2>TORTAS, GRINGAS Y BURRITOS</h2>
+        <span class="tagline">EL ANTOJO NO ESPERA</span>
+      </div>
+
+      <div class="section-grid">
+        <div class="menu-list" style="gap: 8px;">
+          <div class="menu-item-dotted">
+            <span class="item-label">El Pibil del Viejón <small>(Cochinita)</small></span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.95rem;">$5.99</span>
+          </div>
+          <div class="menu-item-dotted">
+            <span class="item-label">El Macizo del Viejón <small>(Carnitas)</small></span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.95rem;">$5.99</span>
+          </div>
+          <div class="menu-item-dotted">
+            <span class="item-label">El Trompo del Viejón <small>(Al Pastor)</small></span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.95rem;">$5.99</span>
+          </div>
+          <div class="menu-item-dotted">
+            <span class="item-label">El Comandante del Viejón <small>(Barbacoa de res)</small></span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.95rem;">$5.99</span>
+          </div>
+          <div class="menu-item-dotted">
+            <span class="item-label">La Lengua Armada <small>(Lengua de res)</small></span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.95rem;">$7.99</span>
+          </div>
+          <div class="menu-item-dotted">
+            <span class="item-label">Operación Birria <small>(Birria de res)</small></span>
+            <span class="dots"></span>
+            <span class="item-price" style="font-size: 0.95rem;">$7.99</span>
+          </div>
+        </div>
+
+        <!-- 2. img/burritos.jpg -->
+        <div class="food-card" style="transform: rotate(-1.2deg);">
+          <img src="img/burritos.jpg" alt="Tortas, Gringas y Burritos - El Viejón">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: QUESADILLAS Y ESPECIALES (img/quesadillas.jpg) -->
+    <section>
+      <div class="section-banner">
+        <h2>QUESADILLAS Y ESPECIALES</h2>
+        <span class="tagline">PLATILLOS QUE HACEN LA DIFERENCIA</span>
+      </div>
+
+      <div class="section-grid">
+        <div class="menu-list" style="gap: 14px;">
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-title">Quesabirrias</div>
+              <div class="item-desc">Tortilla doradita, birria y queso.</div>
+            </div>
+            <div class="item-price">$5.75</div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-info">
+              <div class="item-title">Quesadillas</div>
+              <div class="item-desc">Queso derretido con el sabor de siempre.</div>
+            </div>
+            <div class="item-price">$5.50</div>
+          </div>
+        </div>
+
+        <!-- 3. img/quesadillas.jpg -->
+        <div class="food-card">
+          <img src="img/quesadillas.jpg" alt="Quesabirrias y Quesadillas - El Viejón">
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA CON ÍCONO DE FACEBOOK CORREGIDO -->
+    <!-- PIE DE PÁGINA CON ÍCONO DE FACEBOOK LIMPIO -->
+    <footer class="footer-socials">
+      <a class="social-link" href="https://instagram.com/el_viejonsv" target="_blank" rel="noopener">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="#14110f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Instagram">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>@el_viejonsv</span>
+      </a>
+
+    <a class="social-link" href="https://facebook.com/ElViejontaqueriasv" target="_blank" rel="noopener">
+  <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#14110f;color:#dfbe8f;border-radius:5px;font-family:'Oswald',sans-serif;font-weight:700;font-size:15px;line-height:1;">f</span>
+  <span>@ElViejontaqueriasv</span>
+</a>
+
+      <a class="social-link" href="https://wa.me/50379895436" target="_blank" rel="noopener">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="#14110f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="WhatsApp">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          <path d="M9.5 10c.5 1.5 2 3 3.5 3.5l1-1 1.5 1.5-1 1c-2.5 0-5.5-3-5.5-5.5l1-1 1.5 1.5-1 1z"></path>
+        </svg>
+        <span>79895436</span>
+      </a>
+    </footer>
+
+  </main>
+
+</body>
+</html>
